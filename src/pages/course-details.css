@@ -1,0 +1,249 @@
+.course-details {
+  border: 1px solid #e2e8f0;
+}
+
+.course-details-header {
+  padding: 40px;
+  background: #1e3a8a;
+  color: #fff;
+}
+
+.course-details-back {
+  display: inline-block;
+  margin-bottom: 32px;
+  color: #bfdbfe;
+  font-size: 14px;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.course-details-back:hover {
+  color: #fff;
+}
+
+.course-details-back:focus-visible,
+.course-details-empty a:focus-visible {
+  outline: 3px solid #60a5fa;
+  outline-offset: 5px;
+  border-radius: 4px;
+}
+
+.course-details-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.course-details-level,
+.course-details-special {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.course-details-level {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.course-details-special {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.course-details-header h1 {
+  margin: 0 0 16px;
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.course-details-description {
+  max-width: 700px;
+  margin: 0;
+  color: #dbeafe;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.course-details-body {
+  padding: 32px 40px 40px;
+}
+
+.course-details-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.course-details-stat {
+  padding: 24px 16px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.course-details-stat span {
+  display: block;
+  margin-bottom: 10px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.course-details-stat strong {
+  color: #2563eb;
+  font-size: 22px;
+  overflow-wrap: anywhere;
+}
+
+.course-details-requirements {
+  padding: 24px;
+  background-color: #eff6ff;
+  border-left: 4px solid #2563eb;
+  border-radius: 8px;
+}
+
+.course-details-requirements h2 {
+  margin: 0 0 12px;
+  color: #0f172a;
+  font-size: 20px;
+}
+
+.course-details-requirements p {
+  margin: 0;
+  color: #475569;
+  line-height: 1.8;
+}
+
+.course-details-empty {
+  padding: 48px 24px;
+  background-color: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.course-details-empty h1 {
+  margin: 0 0 16px;
+  color: #0f172a;
+}
+
+.course-details-empty p {
+  margin: 0 0 24px;
+  color: #64748b;
+  line-height: 1.7;
+}
+
+.course-details-empty a {
+  display: inline-block;
+  padding: 12px 20px;
+  background-color: #2563eb;
+  color: #fff;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.course-details-empty a:hover {
+  background-color: #1d4ed8;
+}
+
+@media (max-width: 600px) {
+  .course-details-header,
+  .course-details-body {
+    padding: 24px;
+  }
+
+  .course-details-stats {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .course-details-stat {
+    padding: 20px;
+  }
+}
+.course-navigation {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+  padding: 25px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.course-navigation-link,
+.course-navigation-disabled {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 90px;
+  padding: 18px 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+
+.course-navigation-link {
+  background-color: #eff6ff;
+  text-decoration: none;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+
+.course-navigation-link:hover {
+  background-color: #dbeafe;
+  border-color: #2563eb;
+}
+
+.course-navigation-link:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+
+.course-navigation-link span {
+  color: #475569;
+  font-size: 13px;
+}
+
+.course-navigation-link strong {
+  color: #2563eb;
+  font-size: 18px;
+}
+
+.course-navigation-disabled {
+  background-color: #f8fafc;
+  color: #64748b;
+  border-style: dashed;
+  font-size: 13px;
+}
+
+.course-navigation-prev {
+  text-align: left;
+}
+
+.course-navigation-next {
+  text-align: right;
+}
+
+@media (max-width: 600px) {
+  .course-navigation {
+    gap: 10px;
+  }
+
+  .course-navigation-link,
+  .course-navigation-disabled {
+    padding: 14px 12px;
+  }
+
+  .course-navigation-link strong {
+    font-size: 16px;
+  }
+}
