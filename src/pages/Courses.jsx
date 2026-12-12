@@ -1,14 +1,40 @@
 import Card from "../components/courses/Card";
-import courses from "../data/courses";
+// import courses from "../data/courses";
 import Stats from "../components/courses/Stats";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Filter from "../components/courses/Filter";
 import "./courses.css";
+import Spinner from "../components/Spinner";
+import Error from "../components/Error";
 
 export default function Courses() {
   const [search, setSearch] = useState("");
   const [typeFilter, setTypeFilter] = useState("all");
   const [specialOnly, setSpecialOnly] = useState(false);
+
+  //API
+  const [courses, setCourses] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    const fetchCourses = async () => {
+      try {
+        const res = await fetch(
+          "https://6b1c53987373e3cd83ec9d3c.mockapi.io/courses/courses",
+        );
+        if (!res.ok)
+          throw new Error("A proplem occured while trying to load courses ...");
+        const data = await res.json();
+        setCourses(data);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    fetchCourses();
+  }, []);
 
   const allFiltetedCourses = courses.filter((course) => {
     if (!course.title.toLowerCase().includes(search.toLowerCase()))
@@ -35,6 +61,9 @@ export default function Courses() {
         specialOnly={specialOnly}
         setSpecialOnly={setSpecialOnly}
       />
+      {isLoading && <Spinner />}
+      {error && <Error error={error} />}
+
       <div className="courses" id="courses">
         {allFiltetedCourses.map((course) => (
           <Card key={course.id} {...course} />

@@ -28,18 +28,6 @@ function Card({
         <span>{challenges === "Yes" ? "Has Challenges" : "No Challenges"}</span>
       </div>
       {isSpecial && <span className="special">Special</span>}
-      {/* {description && ( */}
-      {/*   <button */}
-      {/*     className="description-toggle" */}
-      {/*     type="button" */}
-      {/*     onClick={() => setVisible(!isVisible)} */}
-      {/*     aria-expanded={isVisible} */}
-      {/*   > */}
-      {/*     {isVisible ? "Hide Description" : "Show Description"} */}
-      {/*   </button> */}
-      {/* )} */}
-
-      {/* {isVisible && <p className="course-description">{description}</p>} */}
       <Link to={`/courses/${id}`} className="description-toggle">
         View Course
       </Link>
