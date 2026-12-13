@@ -1,22 +1,67 @@
 import { useEffect, useState } from "react";
+import Spinner from "../components/Spinner";
+import ErrorMsg from "../components/ErrorMsg";
+import "./users.css";
 // import users from "../data/users";
 
 export default function Users() {
   const [users, setUsers] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState("");
+
   useEffect(() => {
-    fetch("https://dummyjson.com/users")
-      .then((res) => res.json())
-      .then((data) => setUsers(data.users));
+    const fetchUsers = async () => {
+      try {
+        const res = await fetch("https://dummyjson.com/users");
+        if (!res.ok) throw new Error("Failed to fetsh users ...");
+        const data = await res.json();
+        setUsers(data.users);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    fetchUsers();
   }, []);
 
   return (
     <>
-      {users.map((user) => (
-        <div key={user.id}>
-          <h2>{user.firstName}</h2>
-          <h2>{user.email}</h2>
-        </div>
-      ))}
+      <h1>Users</h1>
+
+      {isLoading && <Spinner />}
+
+      {error && <ErrorMsg error={error} />}
+
+      {!isLoading && !error && users.length === 0 && (
+        <ErrorMsg
+          error={"There is no users ..."}
+          errorBoxColor="notif-box"
+          errorIcon="notif-icon"
+        />
+      )}
+
+      <div className="users-grid">
+        {users.map((user) => (
+          <article className="user-card" key={user.id}>
+            <div className="user-card-header">
+              <h2 className="user-card-name">
+                {user.name} {user.lastname}
+              </h2>
+            </div>
+            <dl className="user-card-details">
+              <div className="user-card-detail">
+                <dt>Age</dt>
+                <dd>{user.age}</dd>
+              </div>
+              <div className="user-card-detail">
+                <dt>Gender</dt>
+                <dd>{user.gender}</dd>
+              </div>
+            </dl>
+          </article>
+        ))}
+      </div>
     </>
   );
 }

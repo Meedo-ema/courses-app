@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import Filter from "../components/courses/Filter";
 import "./courses.css";
 import Spinner from "../components/Spinner";
-import Error from "../components/Error";
+import ErrorMsg from "../components/ErrorMsg";
 
 export default function Courses() {
   const [search, setSearch] = useState("");
@@ -24,7 +24,9 @@ export default function Courses() {
           "https://6b1c53987373e3cd83ec9d3c.mockapi.io/courses/courses",
         );
         if (!res.ok)
-          throw new Error("A proplem occured while trying to load courses ...");
+          throw new Error(
+            "A proplem occured while trying to fetch courses ...",
+          );
         const data = await res.json();
         setCourses(data);
       } catch (err) {
@@ -62,8 +64,14 @@ export default function Courses() {
         setSpecialOnly={setSpecialOnly}
       />
       {isLoading && <Spinner />}
-      {error && <Error error={error} />}
-
+      {error && <ErrorMsg error={error} />}
+      {!isLoading && error && courses.length === 0 && (
+        <ErrorMsg
+          error={"No Courses to display"}
+          errorBoxColor="notif-box"
+          errorIcon="notif-icon"
+        />
+      )}
       <div className="courses" id="courses">
         {allFiltetedCourses.map((course) => (
           <Card key={course.id} {...course} />

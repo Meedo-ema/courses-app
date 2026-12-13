@@ -323,17 +323,13 @@
 }
 
 /* ErrorMessage */
-.error-box {
+.error-notif-box {
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 12px 16px;
   margin: 12px 0;
-  background-color: #fef2f2;
-  border: 1px solid #fecaca;
-  border-left: 4px solid #ef4444;
   border-radius: 6px;
-  color: #b91c1c;
   font-size: 14px;
   font-family:
     system-ui,
@@ -341,16 +337,36 @@
     sans-serif;
 }
 
-.error-icon {
+.error-notif-icon {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 20px;
   height: 20px;
-  background-color: #ef4444;
   color: white;
   border-radius: 50%;
   font-weight: bold;
   font-size: 12px;
   flex-shrink: 0;
+}
+
+.error-box {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-left: 4px solid #ef4444;
+  color: #b91c1c;
+}
+
+.error-icon {
+  background-color: #ef4444;
+}
+
+.notif-box {
+  background-color: #f0fdf4;
+  border: 1px solid #a7f3d0;
+  border-left: 4px solid #bbf7d0;
+  color: #065f46;
+}
+.notif-icon {
+  background-color: #059669;
 }
