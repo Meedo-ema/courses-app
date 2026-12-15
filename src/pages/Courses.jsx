@@ -1,5 +1,4 @@
 import Card from "../components/courses/Card";
-// import courses from "../data/courses";
 import Stats from "../components/courses/Stats";
 import { useEffect, useState } from "react";
 import Filter from "../components/courses/Filter";
@@ -65,7 +64,7 @@ export default function Courses() {
       />
       {isLoading && <Spinner />}
       {error && <ErrorMsg error={error} />}
-      {!isLoading && error && courses.length === 0 && (
+      {!isLoading && !error && courses.length === 0 && (
         <ErrorMsg
           error={"No Courses to display"}
           errorBoxColor="notif-box"
