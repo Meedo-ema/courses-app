@@ -1,11 +1,11 @@
-import { useContext, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ErrorMsg from "../components/ErrorMsg";
 import "./login.css";
 import Spinner from "../components/Spinner";
-import AuthContext from "../context/AuthContext";
+import useAuth from "../hooks/useAuth";
 
 const Login = () => {
-  const { loggedUser, setLoggedUser } = useContext(AuthContext);
+  const { loggedUser, loginUser } = useAuth();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -41,21 +41,14 @@ const Login = () => {
         id: data.id,
         firstName: data.firstName,
       };
-      localStorage.setItem("userData", JSON.stringify(user));
-      setLoggedUser(user);
+      loginUser(user);
+      setUsername("");
+      setPassword("");
     } catch (err) {
       setError(err.message);
     } finally {
       setIsLoading(false);
     }
-  };
-
-  const handleLogout = () => {
-    localStorage.removeItem("userData");
-    setLoggedUser(null);
-    setUsername("");
-    setPassword("");
-    setError("");
   };
 
   if (loggedUser) {
@@ -65,9 +58,6 @@ const Login = () => {
           <div className="login-heading">
             <h1>Welcome Back {loggedUser.firstName}</h1>
             <p>You Have Been Logged In</p>
-            <button className="login-submit" onClick={handleLogout}>
-              Logout
-            </button>
           </div>
         </div>
       </div>

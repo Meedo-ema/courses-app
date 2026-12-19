@@ -13,6 +13,7 @@ import NotFound from "./pages/NotFound";
 import CourseDetails from "./pages/CourseDetails";
 import Users from "./pages/Users";
 import Login from "./pages/Login";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
   return (
@@ -23,7 +24,15 @@ function App() {
           <Route path="/about" element={<About />} />
           <Route path="/courses" element={<Courses />} />
           <Route path="/courses/:id" element={<CourseDetails />} />
-          <Route path="/users" element={<Users />} />
+          <Route
+            path="/users"
+            element={
+              <ProtectedRoute>
+                {" "}
+                <Users />{" "}
+              </ProtectedRoute>
+            }
+          />
           <Route path="/login" element={<Login />} />
         </Route>
         <Route element={<SimpleLayout />}>
