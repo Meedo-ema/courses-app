@@ -1,17 +1,15 @@
-import { useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import ErrorMsg from "../components/ErrorMsg";
 import "./login.css";
 import Spinner from "../components/Spinner";
+import AuthContext from "../context/AuthContext";
 
 const Login = () => {
+  const { loggedUser, setLoggedUser } = useContext(AuthContext);
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [loggedUser, setLoggedUser] = useState(() => {
-    const savedUser = localStorage.getItem("userData");
-    return savedUser ? JSON.parse(savedUser) : null;
-  });
 
   // const usernameFocus = useRef();
   // useEffect(() => {
