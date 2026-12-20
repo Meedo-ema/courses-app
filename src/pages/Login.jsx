@@ -3,7 +3,7 @@ import ErrorMsg from "../components/ErrorMsg";
 import "./login.css";
 import Spinner from "../components/Spinner";
 import useAuth from "../hooks/useAuth";
-import { Navigate } from "react-router";
+import { Navigate, useLocation } from "react-router";
 const Login = () => {
   const { loggedUser, loginUser } = useAuth();
   const [username, setUsername] = useState("");
@@ -11,6 +11,7 @@ const Login = () => {
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
+  const location = useLocation();
   // const usernameFocus = useRef();
   // useEffect(() => {
   //   usernameFocus.current.focus();
@@ -52,7 +53,7 @@ const Login = () => {
   };
 
   if (loggedUser) {
-    return <Navigate to="/profile" replace />;
+    return <Navigate to={location.state?.from || "/profile"} replace />;
   }
 
   return (

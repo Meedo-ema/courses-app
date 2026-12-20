@@ -1,13 +1,14 @@
-import { Navigate } from "react-router";
+import { Navigate, Outlet, useLocation } from "react-router";
 import useAuth from "../hooks/useAuth";
 
-function ProtectedRoute({ children }) {
+function ProtectedRoute() {
   const { loggedUser } = useAuth();
+  const location = useLocation();
 
   if (!loggedUser) {
-    return <Navigate to="/login" replace />;
+    return <Navigate to="/login" replace state={{ from: location.pathname }} />;
   }
 
-  return children;
+  return <Outlet />;
 }
 export default ProtectedRoute;

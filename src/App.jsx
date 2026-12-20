@@ -25,24 +25,11 @@ function App() {
           <Route path="/about" element={<About />} />
           <Route path="/courses" element={<Courses />} />
           <Route path="/courses/:id" element={<CourseDetails />} />
-          <Route
-            path="/users"
-            element={
-              <ProtectedRoute>
-                {" "}
-                <Users />{" "}
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/profile"
-            element={
-              <ProtectedRoute>
-                {" "}
-                <Profile />{" "}
-              </ProtectedRoute>
-            }
-          />
+
+          <Route element={<ProtectedRoute />}>
+            <Route path="/users" element={<Users />} />
+            <Route path="/profile" element={<Profile />} />
+          </Route>
           <Route path="/login" element={<Login />} />
         </Route>
         <Route element={<SimpleLayout />}>
