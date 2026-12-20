@@ -14,6 +14,7 @@ import CourseDetails from "./pages/CourseDetails";
 import Users from "./pages/Users";
 import Login from "./pages/Login";
 import ProtectedRoute from "./components/ProtectedRoute";
+import Profile from "./pages/Profile";
 
 function App() {
   return (
@@ -30,6 +31,15 @@ function App() {
               <ProtectedRoute>
                 {" "}
                 <Users />{" "}
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/profile"
+            element={
+              <ProtectedRoute>
+                {" "}
+                <Profile />{" "}
               </ProtectedRoute>
             }
           />

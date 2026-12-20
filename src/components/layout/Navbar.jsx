@@ -10,10 +10,8 @@ function Navbar() {
       {loggedUser && <NavLink to="/users">Useres</NavLink>}
       {loggedUser ? (
         <>
-          <span className="nav-user">welcome, {loggedUser.firstName}</span>
-          <button className="login-submit" onClick={logoutUser}>
-            Logout
-          </button>
+          <NavLink to="/profile">Profile</NavLink>
+          <button onClick={logoutUser}>Logout</button>
         </>
       ) : (
         <>

@@ -53,6 +53,32 @@ main {
   background-color: #2563eb;
   color: white;
 }
+
+/* LOGOUT BTN */
+.site-nav button {
+  background-color: transparent;
+  color: #f8fafc;
+  border: 1.5px solid rgba(248, 250, 252, 0.4);
+
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.site-nav button:hover {
+  background-color: #ef4444;
+  border-color: #ef4444;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.site-nav button :active {
+  transform: scale(0.97);
+}
+
 @media (max-width: 600px) {
   .site-header {
     flex-direction: column;

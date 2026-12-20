@@ -3,7 +3,7 @@ import ErrorMsg from "../components/ErrorMsg";
 import "./login.css";
 import Spinner from "../components/Spinner";
 import useAuth from "../hooks/useAuth";
-
+import { Navigate } from "react-router";
 const Login = () => {
   const { loggedUser, loginUser } = useAuth();
   const [username, setUsername] = useState("");
@@ -52,16 +52,7 @@ const Login = () => {
   };
 
   if (loggedUser) {
-    return (
-      <div className="login-page">
-        <div className="login-form">
-          <div className="login-heading">
-            <h1>Welcome Back {loggedUser.firstName}</h1>
-            <p>You Have Been Logged In</p>
-          </div>
-        </div>
-      </div>
-    );
+    return <Navigate to="/profile" replace />;
   }
 
   return (
