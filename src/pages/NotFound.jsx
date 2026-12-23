@@ -1,6 +1,8 @@
 import { Link } from "react-router";
 import "./not-found.css";
-export default function NotFound() {
+import useDocumentTitle from "../hooks/useDocumentTitle";
+export default function NotFound({ title }) {
+  useDocumentTitle(title);
   return (
     <div className="not-found">
       <h1>404</h1>

@@ -1,7 +1,9 @@
 import useAuth from "../hooks/useAuth";
+import useDocumentTitle from "../hooks/useDocumentTitle";
 import "./login.css";
 
-function Profile() {
+function Profile({ title }) {
+  useDocumentTitle(title);
   const { loggedUser } = useAuth();
   return (
     <div className="login-page">

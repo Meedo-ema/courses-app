@@ -4,7 +4,9 @@ import "./login.css";
 import Spinner from "../components/Spinner";
 import useAuth from "../hooks/useAuth";
 import { Navigate, useLocation } from "react-router";
-const Login = () => {
+import useDocumentTitle from "../hooks/useDocumentTitle";
+const Login = ({ title }) => {
+  useDocumentTitle(title);
   const { loggedUser, loginUser } = useAuth();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -12,18 +14,22 @@ const Login = () => {
   const [isLoading, setIsLoading] = useState(false);
 
   const location = useLocation();
-  // const usernameFocus = useRef();
-  // useEffect(() => {
-  //   usernameFocus.current.focus();
-  // }, []);
+  const usernameRef = useRef(null);
+  const passwordRef = useRef(null);
 
   //Functions
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
 
-    if (username.trim() === "" || password.trim() === "") {
-      setError("Username & Password can't be empty");
+    if (username.trim() === "") {
+      setError("Username can't be empty");
+      usernameRef.current.focus();
+      return;
+    }
+    if (password.trim() === "") {
+      setError("Password can't be empty");
+      passwordRef.current.focus();
       return;
     }
     setIsLoading(true);
@@ -71,7 +77,7 @@ const Login = () => {
             Username
           </label>
           <input
-            // ref={usernameFocus}
+            ref={usernameRef}
             className="login-input"
             type="text"
             name="username"
@@ -85,6 +91,7 @@ const Login = () => {
             Password
           </label>
           <input
+            ref={passwordRef}
             className="login-input"
             type="password"
             name="password"

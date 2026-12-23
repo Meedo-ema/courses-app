@@ -1,14 +1,16 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Spinner from "../components/Spinner";
 import ErrorMsg from "../components/ErrorMsg";
 import "./users.css";
+import useDocumentTitle from "../hooks/useDocumentTitle";
 // import users from "../data/users";
 
-export default function Users() {
+export default function Users({ title }) {
+  useDocumentTitle(title);
   const [users, setUsers] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
-
+  const usersHeadingRef = useRef();
   useEffect(() => {
     const fetchUsers = async () => {
       try {
@@ -25,9 +27,15 @@ export default function Users() {
     fetchUsers();
   }, []);
 
+  function scrollToUsersTop() {
+    usersHeadingRef.current.scrollIntoView({
+      behavior: "smooth",
+    });
+  }
+
   return (
     <>
-      <h1>Users</h1>
+      <h1 ref={usersHeadingRef}>Users</h1>
 
       {isLoading && <Spinner />}
 
@@ -61,6 +69,7 @@ export default function Users() {
             </dl>
           </article>
         ))}
+        <button onClick={scrollToUsersTop}>ScrollToTop</button>
       </div>
     </>
   );

@@ -6,12 +6,16 @@ import "./courses.css";
 import courses from "../data/courses";
 import Spinner from "../components/Spinner";
 import ErrorMsg from "../components/ErrorMsg";
+import useDocumentTitle from "../hooks/useDocumentTitle";
 
-export default function Courses() {
+export default function Courses({ title }) {
   const [search, setSearch] = useState("");
   const [typeFilter, setTypeFilter] = useState("all");
   const [specialOnly, setSpecialOnly] = useState(false);
 
+  useDocumentTitle(title);
+
+  console.log(document.title);
   //API
   // const [courses, setCourses] = useState([]);
   // const [isLoading, setIsLoading] = useState(true);

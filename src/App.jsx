@@ -21,19 +21,19 @@ function App() {
     <>
       <Routes>
         <Route element={<MasterLayout />}>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/courses" element={<Courses />} />
-          <Route path="/courses/:id" element={<CourseDetails />} />
+          <Route path="/" element={<Home title="Home" />} />
+          <Route path="/about" element={<About title="About" />} />
+          <Route path="/courses" element={<Courses title="Courses" />} />
+          <Route path="/courses/:id" element={<CourseDetails title />} />
 
           <Route element={<ProtectedRoute />}>
-            <Route path="/users" element={<Users />} />
-            <Route path="/profile" element={<Profile />} />
+            <Route path="/users" element={<Users title="Users" />} />
+            <Route path="/profile" element={<Profile title="Profile" />} />
           </Route>
-          <Route path="/login" element={<Login />} />
+          <Route path="/login" element={<Login title="Login" />} />
         </Route>
         <Route element={<SimpleLayout />}>
-          <Route path="/register" element={<Register />} />
+          <Route path="/register" element={<Register title="Register" />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

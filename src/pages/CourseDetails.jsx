@@ -1,9 +1,11 @@
 import { Link, useParams } from "react-router";
 import courses from "../data/courses";
 import "./course-details.css";
+import useDocumentTitle from "../hooks/useDocumentTitle";
 export default function CourseDetails() {
   const { id } = useParams();
   const course = courses.find((course) => course.id === Number(id));
+  useDocumentTitle(!course ? "Not found" : course.title);
   if (!course) {
     return (
       <div className="course-details-empty">
@@ -29,6 +31,7 @@ export default function CourseDetails() {
     description,
     isSpecial,
   } = course;
+
   return (
     <article className="course-details">
       <div className="course-details-header">
